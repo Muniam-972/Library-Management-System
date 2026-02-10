@@ -5,7 +5,7 @@ import Dashboard from './Components/Dashboard.jsx';
 function App() {
 
   return (
-   <main>
+   <main className='AppContainer'>
     <Header />
     <Dashboard />
    </main>
