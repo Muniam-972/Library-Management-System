@@ -68,12 +68,3 @@ const books = [
 
 export default books;
 
-/*
-Example usage in dashboard:
-
-import books from './booksData.js';
-
-books.forEach(book => {
-  console.log(book.title);
-});
-*/
