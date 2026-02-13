@@ -1,4 +1,3 @@
-
 const books = [
   {
     id: 1,
@@ -8,9 +7,9 @@ const books = [
     price: 399,
     rating: 4.8,
     stock: 12,
-    image: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+    image: "https://ia801705.us.archive.org/view_archive.php?archive=/29/items/l_covers_0008/l_covers_0008_26.zip&file=0008260535-L.jpg",
     description: "An easy & proven way to build good habits and break bad ones.",
-    availability:true
+    availability: true
   },
   {
     id: 2,
@@ -22,8 +21,7 @@ const books = [
     stock: 8,
     image: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
     description: "Timeless lessons on wealth, greed, and happiness.",
-        availability:true
-
+    availability: true
   },
   {
     id: 3,
@@ -35,8 +33,7 @@ const books = [
     stock: 5,
     image: "https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg",
     description: "Rules for focused success in a distracted world.",
-        availability:true
-
+    availability: true
   },
   {
     id: 4,
@@ -48,8 +45,7 @@ const books = [
     stock: 3,
     image: "https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg",
     description: "A handbook of agile software craftsmanship.",
-        availability:true
-
+    availability: true
   },
   {
     id: 5,
@@ -58,13 +54,11 @@ const books = [
     category: "Finance",
     price: 279,
     rating: 4.5,
-    stock: 10,
+    stock: 0,
     image: "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg",
     description: "What the rich teach their kids about money.",
-        availability:false
-
+    availability: false
   }
 ];
 
 export default books;
-
