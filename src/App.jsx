@@ -1,13 +1,14 @@
 
 import './App.css'
+import './index.css';
 import Header from './Components/Header'
 import Dashboard from './Components/Dashboard.jsx';
+import IndexPage  from './Components/indexPage.jsx';
 function App() {
 
   return (
-   <main className='AppContainer'>
-    <Header />
-    <Dashboard />
+   <main className=''>
+    <IndexPage/>
    </main>
   )
 }
