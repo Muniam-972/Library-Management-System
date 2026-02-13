@@ -1,16 +1,21 @@
-export default function Header (){
-    
+const Header = ({user,logout}) =>{
     return (
-      <div className="Header">
-        <h1>My Library</h1>
-        <input type="text" placeholder="Search by title or author..."  name="" id="" />
-        <div className="UserInfo">
-            <div className="UserLogin">
-                <h2>Student User</h2>
-            <p>User</p>
+        <header className="app-header">
+            <div className="logo">
+📚 LMS
             </div>
-            <button>Logout</button>
-        </div>
-  </div>
+            {user &&(
+                <div className="header-right">
+                    <span className="user-info">
+                        {user.username} ({user.role})
+
+                    </span>
+                    <button className="logout-btn" onClick={logout}>Logout</button>
+
+                </div>
+            )}
+
+        </header>
     );
 }
+export default Header;

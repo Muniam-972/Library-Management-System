@@ -1,49 +1,51 @@
-import data from './data';
-import { useState, useEffect } from 'react';
+import "./Dashboard.css";
 
-export default function Dashboard() {
-  const [books, setBooks] = useState(() => {
-    const storedBooks = localStorage.getItem('books');
-    return storedBooks ? JSON.parse(storedBooks) : data;
-  });
-
-  function changeAvailability(id) {
-    setBooks(prevBooks =>
-      prevBooks.map(book =>
-        book.id === id
-          ? { ...book, availability: !book.availability }
-          : book
-      )
-    );
-  }
-
-  useEffect(() => {
-    localStorage.setItem('books', JSON.stringify(books));
-  }, [books]);
-
+const Dashboard = ({ user, books, issueBook, returnBook }) => {
   return (
-    <div className="dashboard">
-      {books.map(book => (
-        <div key={book.id} className="bookElement">
-          <img
-            src={book.image}
-            alt={book.title}
-            className="bookImage"
-          />
+    <div className="dashboard-container">
+      <h2 className="dashboard-title">
+        Dashboard
+        <span className="role-badge">{user.role}</span>
+      </h2>
 
-          <div className="bookInfo">
-            <h2>{book.title}</h2>
-            <p className="author">{book.author}</p>
+      <div className="dashboard-content">
+        {books.map(book => (
+          <div key={book.id} className="book-row">
+            <div>
+              <strong>{book.title}</strong>
+              <p className="author">{book.author}</p>
+            </div>
+
+            <div>
+              {book.issuedTo ? (
+                <>
+                  <span className="issued">
+                    Issued to: {book.issuedTo}
+                  </span>
+                  {(user.role !== "USER" ||
+                    book.issuedTo === user.username) && (
+                    <button
+                      className="return-btn"
+                      onClick={() => returnBook(book.id)}
+                    >
+                      Return
+                    </button>
+                  )}
+                </>
+              ) : (
+                <button
+                  className="issue-btn"
+                  onClick={() => issueBook(book.id)}
+                >
+                  Issue
+                </button>
+              )}
+            </div>
           </div>
-
-          <button
-            onClick={() => changeAvailability(book.id)}
-            className={book.availability ? 'available' : 'borrowed'}
-          >
-            {book.availability ? 'Available' : 'Borrowed'}
-          </button>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
-}
+};
+
+export default Dashboard;
